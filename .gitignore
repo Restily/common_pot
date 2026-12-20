@@ -3,3 +3,4 @@ data/
 *.mnemonic
 .env
 *.log
+dist/
