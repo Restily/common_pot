@@ -92,7 +92,7 @@ Open http://localhost:8790. This serves the same files, with the same security h
 
     npm test
 
-Expected: `pass 21`, `fail 0`.
+Expected: `pass 23`, `fail 0`.
 
 **Audit real funds in a minute, with no coins.** Three funds are on testnet. These commands rebuild their books from the chain, from nothing but the pass:
 
