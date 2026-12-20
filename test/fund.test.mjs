@@ -136,12 +136,18 @@ test('refunds go to the address in the memo, in proportion, less the network fee
   const payments = planRefunds(ledger, new Map(ledger.members.map(({ member, returnTo }) => [member, returnTo])));
   assert.deepEqual(payments.map((p) => p.to), [home('A'), home('C')]);
   const total = payments.reduce((sum, p) => sum + p.amount, 0n);
-  assert.ok(total + refundFee(2, 3) <= 600_000n);
-  assert.ok(total + refundFee(2, 3) > 600_000n - 2n);
+  assert.equal(total + refundFee(2, 3), 600_000n);
   const done = readLedger(terms, [...income, spend(payments.map((p) => [p.amount, p.memo]), { fee: refundFee(2, 3) })], AFTER);
   assert.equal(done.state, 'refunded');
   assert.deepEqual(failed(done), []);
   assert.throws(() => planRefunds(done, new Map([[1, home('A')]])));
+});
+
+test('a refund leaves no rounding behind, because the network layer refuses such small change', () => {
+  const ledger = readLedger(terms, [pay('addr-A', 400_000n), pay('addr-B', 300_000n, 111)], AFTER);
+  const payments = planRefunds(ledger, new Map([[1, home('A')], [2, home('B')]]));
+  assert.deepEqual(payments.map((p) => p.amount), [391_429n, 293_571n]);
+  assert.equal(391_429n + 293_571n + refundFee(2, 2), ledger.balance);
 });
 
 test('a member without an address is refunded later and nobody is refunded twice', () => {
