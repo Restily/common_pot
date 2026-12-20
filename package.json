@@ -1,0 +1,23 @@
+{
+  "name": "common-pot",
+  "version": "0.1.0",
+  "description": "A shared fund on shielded Zcash: members see every payment in and out, outsiders see nothing.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.3.0" },
+  "scripts": {
+    "postinstall": "node scripts/patch-sdk.mjs",
+    "start": "node server/index.mjs",
+    "demo": "node server/index.mjs --demo",
+    "demo:coins": "node scripts/demo-coins.mjs",
+    "audit": "node cli/audit.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@scure/bip39": "2.4.0",
+    "@zcashlabs/zcash.js": "2.0.1",
+    "qrcode": "1.5.4"
+  },
+  "optionalDependencies": { "@grpc/grpc-js": "^1.13.0" }
+}
