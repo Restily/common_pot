@@ -68,7 +68,7 @@ function routeOf(link) {
     decodeKey(code ?? link);
     return `#/control/${code ?? link}`;
   }
-  if (kind !== 'fund' && !link.startsWith('cp1.')) throw new FundError('This is not a Common Pot link, or a part of it is missing');
+  if (kind !== 'fund' && !link.startsWith('cp1.')) throw new FundError('This is not a ComPot link, or a part of it is missing');
   decodePass(code ?? link);
   return `#/fund/${code ?? link}${member ? `/${member}` : ''}`;
 }

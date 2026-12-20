@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 
 globalThis.localStorage ??= { getItem: () => null, setItem() {} };
-const { WORDS, explain, setLanguage } = await import('../web/src/words.js');
+const { WORDS, explain, language, setLanguage } = await import('../web/src/words.js');
 const { FundError } = await import('../lib/fund.mjs');
 
 const folder = new URL('../web/src/', import.meta.url);
@@ -15,6 +15,11 @@ test('every text the pages ask for exists in both languages', () => {
   assert.ok(asked.length > 50);
   assert.deepEqual(asked.filter((key) => !WORDS[key]), []);
   for (const [key, languages] of Object.entries(WORDS)) assert.ok(languages.length === 2 && languages.every(Boolean), key);
+});
+
+test('a first visit is in English, and the English texts hold no Russian', () => {
+  assert.equal(language(), 'en');
+  for (const [key, [english]] of Object.entries(WORDS)) assert.doesNotMatch(english, /[а-яё]/i, key);
 });
 
 test('every refusal in the rules of a fund has a Russian text', () => {

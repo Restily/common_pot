@@ -1,6 +1,6 @@
 // Every text of the site: [English, Russian].
 export const WORDS = {
-  brand: ['Common Pot', 'Общий котёл'],
+  brand: ['ComPot', 'КомПот'],
   footer: [
     'This is a trial version on the Zcash test network. Its coins (TAZ) are free and worth nothing.',
     'Это пробная версия в тестовой сети Zcash. Её монеты (TAZ) бесплатные и ничего не стоят.',
@@ -192,8 +192,8 @@ const RUSSIAN_RULES = [
   [/^The amount must be more.*/, 'Сумма должна быть больше нуля'],
   [/^Say what the money.*/, 'Напишите, за что платите'],
   [/^The reason is too long.*/, 'Причина не помещается в зашифрованный комментарий Zcash (512 байт)'],
-  [/^This is not a Common Pot link.*/, 'Это не ссылка Общего котла, или часть её потерялась'],
-  [/^This Common Pot link is damaged.*/, 'Эта ссылка повреждена. Попросите прислать её ещё раз'],
+  [/^This is not a ComPot link.*/, 'Это не ссылка КомПота, или часть её потерялась'],
+  [/^This ComPot link is damaged.*/, 'Эта ссылка повреждена. Попросите прислать её ещё раз'],
   [/^The name of the fund.*/, 'В названии сбора должно быть от 3 до 80 символов'],
   [/^The deadline must.*/, 'Срок должен быть в будущем'],
   [/^A fund needs 2.*/, 'В сборе должно быть от 2 до 50 участников'],
@@ -206,8 +206,8 @@ const RUSSIAN_RULES = [
   [/^The last payment is not.*/, 'Прошлый платёж ещё не подтверждён. Подождите минуту и попробуйте снова'],
 ];
 
-const KEY = 'common-pot-language';
-let current = localStorage.getItem(KEY) ?? (navigator.language.startsWith('ru') ? 'ru' : 'en');
+const KEY = 'compot-language';
+let current = localStorage.getItem(KEY) ?? 'en';
 
 export const language = () => current;
 export function setLanguage(next) {

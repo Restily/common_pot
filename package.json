@@ -1,5 +1,5 @@
 {
-  "name": "common-pot",
+  "name": "compot",
   "version": "0.2.0",
   "description": "A shared fund on shielded Zcash: members see every payment in and out, outsiders see nothing.",
   "type": "module",

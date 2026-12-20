@@ -1,7 +1,7 @@
 // What this browser remembers. The site has no server, so nothing here leaves the device.
-const FUNDS = 'common-pot-funds';
-const WALLET = 'common-pot-test-wallet';
-const RETURN = 'common-pot-return-address';
+const FUNDS = 'compot-funds';
+const WALLET = 'compot-test-wallet';
+const RETURN = 'compot-return-address';
 
 // JSON has no big integers, so amounts are stored as marked text.
 const encode = (_, value) => (typeof value === 'bigint' ? `zat:${value}` : value);

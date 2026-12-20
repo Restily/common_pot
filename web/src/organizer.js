@@ -111,7 +111,7 @@ function actionPanel(ledger, context) {
 
 /** Sends what `plan` returns for the newest state of the chain. One payment at a time. */
 function payOut({ watch, key }, plan) {
-  return navigator.locks.request(`common-pot-${key.id}`, { ifAvailable: true }, (lock) => {
+  return navigator.locks.request(`compot-${key.id}`, { ifAvailable: true }, (lock) => {
     if (!lock) throw new FundError('The last payment is not in a block yet. Wait a minute and try again');
     return watch.use(async (wallet, { ledger }) => {
       checkSettled(savedFund(key)?.lastPayment, ledger);

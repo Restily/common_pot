@@ -1,4 +1,4 @@
-# Common Pot
+# ComPot
 
 A group collects money for a shared goal on shielded Zcash. Every member can check each payment in and out. Nobody outside can read them.
 
@@ -69,8 +69,8 @@ A group collects money for a shared goal on shielded Zcash. Every member can che
 
 Only needed to run your own copy. **Prerequisites:** Node.js 22.3 or newer, on Windows, macOS or Linux.
 
-    git clone https://github.com/Restily/common-pot.git
-    cd common-pot
+    git clone https://github.com/Restily/compot.git
+    cd compot
     npm install
 
 `npm install` also adds one value to a list inside `zcash.js` (`scripts/patch-sdk.mjs`): version 2.0.1 does not yet accept the protocol version that the testnet servers report.
@@ -154,7 +154,7 @@ The same three funds open in the browser from the home page, under "Look inside 
 
 ## 9. Submitted version and demo
 
-- **Repository:** https://github.com/Restily/common-pot
+- **Repository:** https://github.com/Restily/compot
 - **Version:** the commit given in the submission form.
 - **Demo video:** the Telegram link given in the submission form.
 - **Application URL:** given in the submission form.
